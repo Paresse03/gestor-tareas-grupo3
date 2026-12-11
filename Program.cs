@@ -37,6 +37,8 @@ static void AgregarTarea(List<Tarea> tareas)
     Console.WriteLine("Prioridad no válida. Debe ser 1, 2 o 3.");
     return;
   }
+  tareas.Add(new Tarea { Nombre = nombre, Prioridad = prioridad });
+  Console.WriteLine($"Tarea \"{nombre}\" agregada con prioridad {prioridad}. Total de tareas: {tareas.Count}.");
 }
 static void ListarTareas(List<Tarea> tareas) { Console.WriteLine("Pendiente"); }
 static void MarcarHecha(List<Tarea> tareas) { Console.WriteLine("Pendiente"); }
