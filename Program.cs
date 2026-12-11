@@ -3,41 +3,48 @@ bool salir = false;
 
 while (!salir)
 {
-    Console.WriteLine("\n=== GESTOR DE TAREAS ===");
-    Console.WriteLine("1. Agregar tarea");
-    Console.WriteLine("2. Listar tareas");
-    Console.WriteLine("3. Marcar como hecha");
-    Console.WriteLine("4. Eliminar tarea");
-    Console.WriteLine("5. Salir");
-    Console.Write("Opción: ");
+  Console.WriteLine("\n=== GESTOR DE TAREAS ===");
+  Console.WriteLine("1. Agregar tarea");
+  Console.WriteLine("2. Listar tareas");
+  Console.WriteLine("3. Marcar como hecha");
+  Console.WriteLine("4. Eliminar tarea");
+  Console.WriteLine("5. Salir");
+  Console.Write("Opción: ");
 
-    switch (Console.ReadLine())
-    {
-        case "1": AgregarTarea(tareas); break;
-        case "2": ListarTareas(tareas); break;
-        case "3": MarcarHecha(tareas); break;
-        case "4": EliminarTarea(tareas); break;
-        case "5": salir = true; break;
-        default: Console.WriteLine("Opción no válida."); break;
-    }
+  switch (Console.ReadLine())
+  {
+    case "1": AgregarTarea(tareas); break;
+    case "2": ListarTareas(tareas); break;
+    case "3": MarcarHecha(tareas); break;
+    case "4": EliminarTarea(tareas); break;
+    case "5": salir = true; break;
+    default: Console.WriteLine("Opción no válida."); break;
+  }
 }
 
 static void AgregarTarea(List<Tarea> tareas)
 {
-    Console.Write("Nombre de la tarea: ");
-    string nombre = (Console.ReadLine() ?? "").Trim();
-    if (nombre == "")
-    {
-        Console.WriteLine("El nombre no puede estar vacío.");
-        return;
-    }
-}static void ListarTareas(List<Tarea> tareas) { Console.WriteLine("Pendiente"); }
+  Console.Write("Nombre de la tarea: ");
+  string nombre = (Console.ReadLine() ?? "").Trim();
+  if (nombre == "")
+  {
+    Console.WriteLine("El nombre no puede estar vacío.");
+    return;
+  }
+  Console.Write("Prioridad (1 = alta, 2 = media, 3 = baja): ");
+  if (!int.TryParse(Console.ReadLine(), out int prioridad) || prioridad < 1 || prioridad > 3)
+  {
+    Console.WriteLine("Prioridad no válida. Debe ser 1, 2 o 3.");
+    return;
+  }
+}
+static void ListarTareas(List<Tarea> tareas) { Console.WriteLine("Pendiente"); }
 static void MarcarHecha(List<Tarea> tareas) { Console.WriteLine("Pendiente"); }
 static void EliminarTarea(List<Tarea> tareas) { Console.WriteLine("Pendiente"); }
 
 class Tarea
 {
-    public string Nombre { get; set; } = "";
-    public int Prioridad { get; set; }
-    public bool Hecha { get; set; }
+  public string Nombre { get; set; } = "";
+  public int Prioridad { get; set; }
+  public bool Hecha { get; set; }
 }
