@@ -22,8 +22,16 @@ while (!salir)
     }
 }
 
-static void AgregarTarea(List<Tarea> tareas) { Console.WriteLine("Pendiente"); }
-static void ListarTareas(List<Tarea> tareas) { Console.WriteLine("Pendiente"); }
+static void AgregarTarea(List<Tarea> tareas)
+{
+    Console.Write("Nombre de la tarea: ");
+    string nombre = (Console.ReadLine() ?? "").Trim();
+    if (nombre == "")
+    {
+        Console.WriteLine("El nombre no puede estar vacío.");
+        return;
+    }
+}static void ListarTareas(List<Tarea> tareas) { Console.WriteLine("Pendiente"); }
 static void MarcarHecha(List<Tarea> tareas) { Console.WriteLine("Pendiente"); }
 static void EliminarTarea(List<Tarea> tareas) { Console.WriteLine("Pendiente"); }
 
