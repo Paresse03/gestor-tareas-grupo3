@@ -50,6 +50,12 @@ static void ListarTareas(List<Tarea> tareas)
   var ordenadas = tareas.OrderBy(t => t.Prioridad).ToList();
   tareas.Clear();
   tareas.AddRange(ordenadas);
+  Console.WriteLine("\n--- LISTA DE TAREAS ---");
+  for (int i = 0; i < tareas.Count; i++)
+  {
+    string estado = tareas[i].Hecha ? "[X]" : "[ ]";
+    Console.WriteLine($"{i + 1}. {estado} (Prioridad {tareas[i].Prioridad}) {tareas[i].Nombre}");
+  }
 }
 static void MarcarHecha(List<Tarea> tareas) { Console.WriteLine("Pendiente"); }
 static void EliminarTarea(List<Tarea> tareas) { Console.WriteLine("Pendiente"); }
