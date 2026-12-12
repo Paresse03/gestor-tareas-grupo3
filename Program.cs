@@ -80,8 +80,30 @@ static void MarcarHecha(List<Tarea> tareas)
   tarea.Hecha = true;
   Console.WriteLine($"Tarea \"{tarea.Nombre}\" marcada como hecha.");
 }
-static void EliminarTarea(List<Tarea> tareas) { Console.WriteLine("Pendiente"); }
-
+static void EliminarTarea(List<Tarea> tareas)
+{
+  if (tareas.Count == 0)
+  {
+    Console.WriteLine("No hay tareas para eliminar.");
+    return;
+  }
+  ListarTareas(tareas);
+  Console.Write("Número de la tarea a eliminar: ");
+  if (!int.TryParse(Console.ReadLine(), out int numero) || numero < 1 || numero > tareas.Count)
+  {
+    Console.WriteLine("Número no válido.");
+    return;
+  }
+  var tarea = tareas[numero - 1];
+  Console.Write($"¿Seguro que desea eliminar \"{tarea.Nombre}\"? (s/n): ");
+  if ((Console.ReadLine() ?? "").Trim().ToLower() != "s")
+  {
+    Console.WriteLine("Eliminación cancelada.");
+    return;
+  }
+  tareas.RemoveAt(numero - 1);
+  Console.WriteLine($"Tarea \"{tarea.Nombre}\" eliminada. Quedan {tareas.Count} tareas.");
+}
 class Tarea
 {
   public string Nombre { get; set; } = "";
