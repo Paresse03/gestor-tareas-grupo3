@@ -57,7 +57,29 @@ static void ListarTareas(List<Tarea> tareas)
     Console.WriteLine($"{i + 1}. {estado} (Prioridad {tareas[i].Prioridad}) {tareas[i].Nombre}");
   }
 }
-static void MarcarHecha(List<Tarea> tareas) { Console.WriteLine("Pendiente"); }
+static void MarcarHecha(List<Tarea> tareas)
+{
+  if (tareas.Count == 0)
+  {
+    Console.WriteLine("No hay tareas para marcar.");
+    return;
+  }
+  ListarTareas(tareas);
+  Console.Write("Número de la tarea a marcar como hecha: ");
+  if (!int.TryParse(Console.ReadLine(), out int numero) || numero < 1 || numero > tareas.Count)
+  {
+    Console.WriteLine("Número no válido.");
+    return;
+  }
+  var tarea = tareas[numero - 1];
+  if (tarea.Hecha)
+  {
+    Console.WriteLine($"La tarea \"{tarea.Nombre}\" ya estaba marcada como hecha.");
+    return;
+  }
+  tarea.Hecha = true;
+  Console.WriteLine($"Tarea \"{tarea.Nombre}\" marcada como hecha.");
+}
 static void EliminarTarea(List<Tarea> tareas) { Console.WriteLine("Pendiente"); }
 
 class Tarea
