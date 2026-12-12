@@ -94,6 +94,15 @@ static void EliminarTarea(List<Tarea> tareas)
     Console.WriteLine("Número no válido.");
     return;
   }
+  var tarea = tareas[numero - 1];
+  Console.Write($"¿Seguro que desea eliminar \"{tarea.Nombre}\"? (s/n): ");
+  if ((Console.ReadLine() ?? "").Trim().ToLower() != "s")
+  {
+    Console.WriteLine("Eliminación cancelada.");
+    return;
+  }
+  tareas.RemoveAt(numero - 1);
+  Console.WriteLine($"Tarea \"{tarea.Nombre}\" eliminada. Quedan {tareas.Count} tareas.");
 }
 class Tarea
 {
