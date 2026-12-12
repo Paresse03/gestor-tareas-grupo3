@@ -42,11 +42,14 @@ static void AgregarTarea(List<Tarea> tareas)
 }
 static void ListarTareas(List<Tarea> tareas)
 {
-    if (tareas.Count == 0)
-    {
-        Console.WriteLine("No hay tareas registradas.");
-        return;
-    }
+  if (tareas.Count == 0)
+  {
+    Console.WriteLine("No hay tareas registradas.");
+    return;
+  }
+  var ordenadas = tareas.OrderBy(t => t.Prioridad).ToList();
+  tareas.Clear();
+  tareas.AddRange(ordenadas);
 }
 static void MarcarHecha(List<Tarea> tareas) { Console.WriteLine("Pendiente"); }
 static void EliminarTarea(List<Tarea> tareas) { Console.WriteLine("Pendiente"); }
