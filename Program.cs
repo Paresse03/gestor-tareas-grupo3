@@ -64,6 +64,13 @@ static void MarcarHecha(List<Tarea> tareas)
     Console.WriteLine("No hay tareas para marcar.");
     return;
   }
+  ListarTareas(tareas);
+  Console.Write("Número de la tarea a marcar como hecha: ");
+  if (!int.TryParse(Console.ReadLine(), out int numero) || numero < 1 || numero > tareas.Count)
+  {
+    Console.WriteLine("Número no válido.");
+    return;
+  }
 }
 static void EliminarTarea(List<Tarea> tareas) { Console.WriteLine("Pendiente"); }
 
