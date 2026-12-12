@@ -57,7 +57,14 @@ static void ListarTareas(List<Tarea> tareas)
     Console.WriteLine($"{i + 1}. {estado} (Prioridad {tareas[i].Prioridad}) {tareas[i].Nombre}");
   }
 }
-static void MarcarHecha(List<Tarea> tareas) { Console.WriteLine("Pendiente"); }
+static void MarcarHecha(List<Tarea> tareas)
+{
+  if (tareas.Count == 0)
+  {
+    Console.WriteLine("No hay tareas para marcar.");
+    return;
+  }
+}
 static void EliminarTarea(List<Tarea> tareas) { Console.WriteLine("Pendiente"); }
 
 class Tarea
