@@ -71,6 +71,14 @@ static void MarcarHecha(List<Tarea> tareas)
     Console.WriteLine("Número no válido.");
     return;
   }
+  var tarea = tareas[numero - 1];
+  if (tarea.Hecha)
+  {
+    Console.WriteLine($"La tarea \"{tarea.Nombre}\" ya estaba marcada como hecha.");
+    return;
+  }
+  tarea.Hecha = true;
+  Console.WriteLine($"Tarea \"{tarea.Nombre}\" marcada como hecha.");
 }
 static void EliminarTarea(List<Tarea> tareas) { Console.WriteLine("Pendiente"); }
 
