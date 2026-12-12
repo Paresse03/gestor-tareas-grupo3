@@ -40,7 +40,14 @@ static void AgregarTarea(List<Tarea> tareas)
   tareas.Add(new Tarea { Nombre = nombre, Prioridad = prioridad });
   Console.WriteLine($"Tarea \"{nombre}\" agregada con prioridad {prioridad}. Total de tareas: {tareas.Count}.");
 }
-static void ListarTareas(List<Tarea> tareas) { Console.WriteLine("Pendiente"); }
+static void ListarTareas(List<Tarea> tareas)
+{
+    if (tareas.Count == 0)
+    {
+        Console.WriteLine("No hay tareas registradas.");
+        return;
+    }
+}
 static void MarcarHecha(List<Tarea> tareas) { Console.WriteLine("Pendiente"); }
 static void EliminarTarea(List<Tarea> tareas) { Console.WriteLine("Pendiente"); }
 
