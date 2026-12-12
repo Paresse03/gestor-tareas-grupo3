@@ -80,8 +80,14 @@ static void MarcarHecha(List<Tarea> tareas)
   tarea.Hecha = true;
   Console.WriteLine($"Tarea \"{tarea.Nombre}\" marcada como hecha.");
 }
-static void EliminarTarea(List<Tarea> tareas) { Console.WriteLine("Pendiente"); }
-
+static void EliminarTarea(List<Tarea> tareas)
+{
+  if (tareas.Count == 0)
+  {
+    Console.WriteLine("No hay tareas para eliminar.");
+    return;
+  }
+}
 class Tarea
 {
   public string Nombre { get; set; } = "";
